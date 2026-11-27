@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Boutique das Flores | Flores e Presentes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CONTROLE VISUAL DO VÍDEO -->
+    <style>
+
+        .apresentacao {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* IMAGEM ESTÁTICA */
+        .video-capa {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            display: block;
+        }
+
+        /* VÍDEO ESCONDIDO INICIALMENTE */
+        .video-fundo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        /* VÍDEO APARECE SOMENTE QUANDO ESTÁ RODANDO */
+        .apresentacao.video-ativo .video-fundo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* SOMBRA SOBRE O FUNDO */
+        .apresentacao .video-sombra {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* CONTEÚDO SEMPRE NA FRENTE */
+        .apresentacao .apresentacao-conteudo {
+            position: relative;
+            z-index: 3;
+        }
+
+        /* RODAPÉ DO BANNER */
+        .apresentacao .video-rodape {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 30px;
+            width: 84%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            z-index: 3;
+        }
+
+        .apresentacao .video-rodape span:last-child {
+            margin-left: auto;
+            text-align: right;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a href="index.html" class="marca">
+
+            <img
+                src="boutique_das_flores_logo_dourada.png"
+                alt="Boutique das Flores"
+            >
+
+        </a>
+
+        <button
+            class="menu-mobile"
+            id="menuMobile"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navegacao" id="navegacao">
+
+            <a href="#inicio">Início</a>
+            <a href="#apresentacao">A Boutique</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#contato">Contato</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- APRESENTAÇÃO COM VÍDEO -->
+    <section class="apresentacao" id="apresentacao">
+
+        <!-- IMAGEM ESTÁTICA DE FUNDO -->
+        <img
+            src="boutique-flores-capa.jpg"
+            class="video-capa"
+            id="videoCapa"
+            alt=""
+            aria-hidden="true"
+        >
+
+        <!-- VÍDEO DE FUNDO -->
+        <video
+            class="video-fundo"
+            id="videoFundo"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+        >
+
+            <source
+                src="video-flores-original.mp4"
+                type="video/mp4"
+            >
+
+        </video>
+
+        <div class="video-sombra"></div>
+
+
+        <!-- CONTEÚDO DA APRESENTAÇÃO -->
+        <div class="apresentacao-conteudo">
+
+            <span class="subtitulo">
+                BOUTIQUE DAS FLORES
+            </span>
+
+            <h1>
+                A beleza está<br>nos pequenos detalhes.
+            </h1>
+
+            <p>
+                Buquês, cestas e presentes preparados
+                para tornar cada ocasião especial.
+            </p>
+
+            <a href="#catalogo" class="botao-claro">
+                EXPLORAR CATÁLOGO
+            </a>
+
+        </div>
+
+
+        <!-- RODAPÉ DO VÍDEO -->
+        <div class="video-rodape">
+
+            <span>FEITO COM CARINHO</span>
+
+            <span>FLORES PARA TODOS OS MOMENTOS</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATÁLOGO -->
+    <main>
+
+        <section class="catalogo" id="catalogo">
+
+            <div class="catalogo-introducao">
+
+                <span class="subtitulo-rosa">
+                    NOSSO CATÁLOGO
+                </span>
+
+                <h2>
+                    Encontre o presente<br>que diz tudo.
+                </h2>
+
+                <p>
+                    Cada flor carrega uma mensagem.
+                    Escolha a sua e surpreenda alguém especial.
+                </p>
+
+            </div>
+
+
+            <!-- CATEGORIAS -->
+            <div class="categorias-area">
+
+                <div class="categorias-titulo">
+
+                    <span>EXPLORE POR CATEGORIA</span>
+
+                    <span class="linha-categorias"></span>
+
+                </div>
+
+
+                <nav class="categorias" id="categorias">
+
+                    <a href="catalogos/novidades.html" class="categoria">
+                        <span>01</span>
+                        <strong>Novidades</strong>
+                        <small>09 produtos</small>
+                    </a>
+
+                    <a href="catalogos/buques.html" class="categoria">
+                        <span>02</span>
+                        <strong>Buquês para todas as ocasiões</strong>
+                        <small>52 produtos</small>
+                    </a>
+
+                    <a href="catalogos/cafe.html" class="categoria">
+                        <span>03</span>
+                        <strong>Cestas de café da manhã</strong>
+                        <small>06 produtos</small>
+                    </a>
+
+                    <a href="catalogos/cesta-flores.html" class="categoria">
+                        <span>04</span>
+                        <strong>Cestas com flores</strong>
+                        <small>13 produtos</small>
+                    </a>
+
+                    <a href="catalogos/cestas.html" class="categoria">
+                        <span>05</span>
+                        <strong>Cestas</strong>
+                        <small>29 produtos</small>
+                    </a>
+
+                    <a href="catalogos/chocolates.html" class="categoria">
+                        <span>06</span>
+                        <strong>Chocolates</strong>
+                        <small>15 produtos</small>
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato">
+
+        <div class="contato-conteudo">
+
+            <span class="subtitulo">
+                UM PRESENTE ESPECIAL COMEÇA AQUI
+            </span>
+
+            <h2>
+                Vamos escolher<br>algo inesquecível?
+            </h2>
+
+            <p>
+                Entre em contato com a Boutique das Flores
+                e faça sua encomenda.
+            </p>
+
+            <a
+                href="#"
+                class="botao-whatsapp"
+                id="whatsappGeral"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                FALE PELO WHATSAPP
+
+                <span>↗</span>
+
+            </a>
+
+        </div>
+
+        <div class="contato-decoracao" aria-hidden="true">
+            ❀
+        </div>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <p>
+            © 2026 Boutique das Flores - Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- CONTROLE DE REPRODUÇÃO -->
+    <script>
+
+        const video = document.getElementById("videoFundo");
+
+        const apresentacao = document.getElementById("apresentacao");
+
+
+        // CONFIGURAÇÕES INICIAIS
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+
+
+        // MOSTRA O VÍDEO SOMENTE QUANDO COMEÇAR A RODAR
+        video.addEventListener("playing", () => {
+
+            apresentacao.classList.add("video-ativo");
+
+            console.log("Vídeo iniciado com sucesso.");
+
+        });
+
+
+        // ESCONDE O VÍDEO QUANDO ESTIVER PAUSADO
+        video.addEventListener("pause", () => {
+
+            apresentacao.classList.remove("video-ativo");
+
+        });
+
+
+        // TENTATIVA DE REPRODUÇÃO AUTOMÁTICA
+        function iniciarVideo() {
+
+            if (document.hidden) {
+                return;
+            }
+
+            if (!video.paused) {
+                return;
+            }
+
+            video.play().catch((erro) => {
+
+                // A imagem estática permanece visível.
+                apresentacao.classList.remove("video-ativo");
+
+                console.log(
+                    "Autoplay bloqueado. Mantendo imagem estática.",
+                    erro
+                );
+
+            });
+
+        }
+
+
+        // QUANDO A PÁGINA TERMINAR DE CARREGAR
+        window.addEventListener("load", iniciarVideo);
+
+
+        // QUANDO O VÍDEO ESTIVER PRONTO
+        video.addEventListener("canplay", iniciarVideo);
+
+
+        // QUANDO A PÁGINA VOLTAR A SER EXIBIDA
+        window.addEventListener("pageshow", iniciarVideo);
+
+
+        // QUANDO O VISITANTE VOLTAR PARA A ABA
+        document.addEventListener("visibilitychange", () => {
+
+            if (!document.hidden) {
+                iniciarVideo();
+            }
+
+        });
+
+
+        // CASO OCORRA ALGUM ERRO NO VÍDEO
+        video.addEventListener("error", () => {
+
+            apresentacao.classList.remove("video-ativo");
+
+            console.log(
+                "Erro no vídeo. Mantendo imagem estática."
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>
